@@ -21,7 +21,7 @@ window.HUQQA_MENU = {
       "suffix": " each extra guest"
     }
   ],
-  "footerNote": "Menu photos are illustrative, from Unsplash.",
+  "footerNote": "Menu photos are illustrative.",
   "detailCloseLabel": "Close",
   "nav": {
     "houseLabel": "House Mixes",

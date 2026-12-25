@@ -14,7 +14,7 @@
     { "amount": "$40", "suffix": " per hookah" },
     { "label": "Up to 2 guests per hookah · ", "amount": "$20", "suffix": " each extra guest" }
   ],
-  "footerNote": "Menu photos are illustrative, from Unsplash.",
+  "footerNote": "Menu photos are illustrative.",
   "detailCloseLabel": "Close",
   "nav": {
     "houseLabel": "House Mixes",
