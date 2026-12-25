@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUQQA Scottsdale · House Mixes</title>
+<meta name="description" content="HUQQA Scottsdale house hookah mixes. Browse the signature menu from your table.">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#121110;--pan:#1d1b18;--pan2:#2a2621;--line:#3d362c;--ink:#f5ecdc;--mut:#bfb29c;--acc:#d9ab55;--acc2:#1a1306;--gold:linear-gradient(180deg,#f3d98f,#c08a2e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a.btn{cursor:pointer}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+#fsearch{margin-top:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px)}
+header{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none;color:inherit}
+.brand b{font:600 28px/1 Cinzel,serif;letter-spacing:.04em;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font:500 10px/1 Cinzel,serif;letter-spacing:.42em;color:var(--acc);margin-top:5px}
+.nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--acc2);font-weight:800;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.ghost{background:var(--pan2);color:var(--ink);font-weight:700;border:1px solid var(--line)}
+.hero{display:flex;flex-wrap:wrap;align-items:end;gap:16px;justify-content:space-between;margin-bottom:22px}
+.hero h1{font-size:clamp(34px,5.5vw,56px)}
+.hero h1 em,.gold{font-style:italic;color:var(--acc)}
+.hero p{margin-top:8px}
+.price{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.price span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mut)}
+.price b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.mix{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:0 0 18px;overflow:hidden;transition:transform .15s,border-color .15s;width:100%}
+.mix:hover,.mix:focus-visible{transform:translateY(-2px);border-color:var(--acc)}
+.mix h3,.mix p,.mix .meta{padding:0 18px}
+.mix h3{font-size:23px}
+.mix .ph{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--pan2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--pan2);font-size:13px;font-weight:600}
+.note{text-align:center;font-size:12px;margin-top:24px}
+.empty{color:var(--mut);background:var(--pan);border-radius:18px;padding:24px;text-align:center}
+.cta{display:flex;justify-content:center;margin:28px 0 8px}
+#detail{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px;z-index:8}
+#detail[hidden]{display:none}
+.sheet{background:var(--pan);border:1px solid var(--acc);border-radius:22px;max-width:520px;width:100%;overflow:hidden}
+.sheet img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--pan2)}
+.sheet .body{padding:22px}
+.sheet h2{font-size:clamp(28px,5vw,36px);margin-bottom:10px}
+.sheet .desc{margin-top:8px}
+.sheet .meta{padding:0;margin-top:14px}
+.close{margin-top:20px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--acc);color:var(--acc2);font-weight:800}
+.brandh{font:600 13px/1 Cinzel,serif;letter-spacing:.2em;color:var(--acc);margin:22px 0 2px}
+.btabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 10px;margin-top:8px}
+.btabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pan);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
+.btabs button[aria-pressed=true]{background:var(--acc);color:var(--acc2);border-color:var(--acc)}
+.flg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;margin-top:10px}
+.fc{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:14px;background:var(--pan);border:2px solid var(--line);font-weight:600;text-align:left}
+.fc small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.bowls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.bowl{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px}
+.bowl b{display:block;margin-bottom:4px}
+#fullView[hidden],#houseView[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" id="brand" href="./" aria-label="HUQQA Scottsdale"><b>HUQQA</b><small>SCOTTSDALE</small></a>
+  <nav class="nav" id="nav"></nav>
+</header>
+<main class="wrap" id="houseView">
+  <div class="hero">
+    <div>
+      <h1 id="heroTitle">House <em>mixes</em></h1>
+      <p class="mut" id="heroSubtitle">Signature hookah blends from the HUQQA Scottsdale menu. Tap a mix for details.</p>
+      <div class="price" id="prices"></div>
+    </div>
+    <a class="btn" id="heroFullBtn" href="#full-menu">Full Lounge Menu</a>
+  </div>
+  <div class="grid" id="menu"><p class="empty">Loading the house mixes…</p></div>
+  <div class="cta"><a class="btn" id="belowFullBtn" href="#full-menu">Full Lounge Menu</a></div>
+  <p class="mut note" id="footerNote">Menu photos are illustrative, from Unsplash.</p>
+</main>
+<main class="wrap" id="fullView" hidden>
+  <div class="hero">
+    <div>
+      <h1 id="fullTitle">Full Lounge <em>menu</em></h1>
+      <p class="mut" id="fullSubtitle"></p>
+      <div class="price" id="fullPrices"></div>
+    </div>
+    <a class="btn ghost" id="backBtn" href="#house">Back to House Mixes</a>
+  </div>
+  <input id="fsearch" type="search" placeholder="Search flavors, e.g. mango, mint, peach" autocomplete="off" aria-label="Search flavors">
+  <div class="btabs" id="btabs"></div>
+  <div id="flg"><p class="empty">Loading the lounge flavors…</p></div>
+  <h2 class="brandh" id="bowlsTitle">BOWL SETUPS</h2>
+  <div class="bowls" id="bowls"></div>
+  <p class="mut note" id="inventoryNote"></p>
+</main>
+<div id="detail" hidden>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <img id="detailImg" alt="">
+    <div class="body">
+      <h2 id="detailName"></h2>
+      <p class="mut desc" id="detailDesc"></p>
+      <div class="meta" id="detailMeta"></div>
+      <button class="close" type="button" id="detailClose">Close</button>
+    </div>
+  </article>
+</div>
+<script src="./menu-fallback.js"></script>
+<script src="./flavors-fallback.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CMAP = [[/watermelon/,'#ff5c7a'],[/grapefruit|pomelo/,'#ff8a6b'],[/pineapple|ananas|pina|colada/,'#f7d046'],[/blueberr|blue/,'#6a7bff'],[/strawberr/,'#ff4d6d'],
+ [/raspberr|razz|cranberr|berr|mors|currant|barberry/,'#e0245e'],[/kiwi/,'#8fcf3c'],[/cherry|amarena/,'#c41634'],[/grape|violet|wine|very peri/,'#9a5be0'],[/melon|honeydew/,'#c9e89a'],
+ [/lemon|limonc/,'#ffe066'],[/lime|mohito/,'#b7e34a'],[/orange|mandarin|tangerine|citrus/,'#ff8c1a'],[/peach/,'#ffb07a'],[/mango|mangifera|mangello/,'#ffb52e'],[/passion/,'#f59f00'],
+ [/guava/,'#ff8fa3'],[/pear/,'#c9d86a'],[/apple/,'#d8343f'],[/lychee/,'#f6c1c9'],[/banana/,'#ffe28a'],[/papaya/,'#ff9e5e'],[/pomegranate/,'#c2185b'],[/coconut|cocos|pistachio/,'#efe6dc'],
+ [/cola|coffee|mocha|cacao|choco|brownie|nutella|caramel|cookie|waffle|kaffa|noir|guinness|snikers|root beer|hazelnut|popcorn|strudel|granola|cereal/,'#8a5a3a'],
+ [/vanilla|cream|milk|yogurt|pudding|rice|moloko|orchata|shake|raffaello|butter/,'#f3e1b6'],[/cinnamon|chai|spice|tamarind|pumpkin/,'#b5651d'],
+ [/gum|candy|skittles|gummy|bubble|worms|tic tac|unicorn|marshmallow|jelly|drop/,'#ff9ad5'],[/tea|matcha|green|cactus|cucu/,'#9bc27a'],[/rose|pink|love|flamingo|amor/,'#f29ac0'],
+ [/tropic|maui|hawaii|caribbean|ekzo|sour/,'#ffb52e'],[/red/,'#c41634'],[/mint|ice|frost|cool|arctic|freeze|halls|lozenge|nova|base/,'#8fe3c8']];
+const PAL = ['#d9ab55','#e07a5f','#81b29a','#8fc8ff','#c38bd9','#f2cc8f','#ef8fa6'];
+const colorFor = t => { t = String(t || '').toLowerCase(); for (const [r, c] of CMAP) if (r.test(t)) return c; let h = 0; for (const ch of t) h = h * 31 + ch.charCodeAt(0) | 0; return PAL[Math.abs(h) % PAL.length] };
+let MENU = null, FLAVORS = null, brand = 'All', query = '';
+
+function imageSrc(file) {
+  const name = String(file || '').replace(/^\.\/images\//, '').replace(/^images\//, '');
+  return './images/' + name;
+}
+function chips(mix) {
+  const tags = Array.isArray(mix.flavorTags) && mix.flavorTags.length ? mix.flavorTags : [mix.category].filter(Boolean);
+  return tags.map(t => `<span class="chip">${esc(t)}</span>`).join('');
+}
+function priceHTML(prices) {
+  return (prices || []).map(p => {
+    const amount = p.amount ? `<b>${esc(p.amount)}</b>` : '';
+    const gap = p.label && p.amount && !String(p.label).endsWith(' ') ? ' ' : '';
+    return `<span>${esc(p.label || '')}${gap}${amount}${esc(p.suffix || '')}</span>`;
+  }).join('');
+}
+function navLabels() {
+  return MENU?.nav || { houseLabel: 'House Mixes', fullMenuLabel: 'Full Lounge Menu', backLabel: 'Back to House Mixes' };
+}
+function renderNav(full) {
+  const nav = navLabels();
+  $('nav').innerHTML = full
+    ? `<a class="btn ghost" href="#house">${esc(nav.backLabel)}</a>`
+    : `<a class="btn" href="#full-menu">${esc(nav.fullMenuLabel)}</a>`;
+  $('heroFullBtn').textContent = nav.fullMenuLabel;
+  $('belowFullBtn').textContent = nav.fullMenuLabel;
+  $('backBtn').textContent = nav.backLabel;
+}
+function renderHouse(menu) {
+  MENU = menu;
+  document.title = menu.pageTitle || document.title;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc && menu.pageDescription) desc.setAttribute('content', menu.pageDescription);
+  const brandInfo = menu.brand || {};
+  $('brand').setAttribute('aria-label', [brandInfo.name, brandInfo.location].filter(Boolean).join(' '));
+  $('brand').innerHTML = `<b>${esc(brandInfo.name || 'HUQQA')}</b><small>${esc(brandInfo.location || '')}</small>`;
+  const header = menu.header || {};
+  $('heroTitle').innerHTML = `${esc(header.title || 'House')} <em>${esc(header.titleAccent || 'mixes')}</em>`;
+  $('heroSubtitle').textContent = header.subtitle || '';
+  $('prices').innerHTML = priceHTML(menu.prices);
+  $('fullPrices').innerHTML = priceHTML(menu.prices);
+  $('footerNote').textContent = menu.footerNote || '';
+  $('detailClose').textContent = menu.detailCloseLabel || 'Close';
+  const mixes = Array.isArray(menu.mixes) ? menu.mixes : [];
+  $('menu').innerHTML = mixes.length
+    ? mixes.map(m => `<button class="mix" type="button" data-id="${esc(m.id)}" aria-haspopup="dialog"><img class="ph" src="${esc(imageSrc(m.image))}" alt="${esc(m.name)}" width="640" height="480"><h3>${esc(m.name)}</h3><p class="mut">${esc(m.description)}</p><div class="meta">${chips(m)}</div></button>`).join('')
+    : '<p class="empty">No house mixes are listed yet.</p>';
+}
+function allFlavors() {
+  return (FLAVORS?.brands || []).flatMap(b => (b.flavors || []).map(f => ({ ...f, brand: b.name })));
+}
+function renderFlavorList() {
+  if (!FLAVORS) return;
+  const brands = FLAVORS.brands || [];
+  const allLabel = FLAVORS.allBrandsLabel || 'All';
+  $('btabs').innerHTML = [allLabel, ...brands.map(b => b.name)].map(b => `<button type="button" data-brand="${esc(b)}" aria-pressed="${brand === b}">${esc(b)}</button>`).join('');
+  const q = query.trim().toLowerCase();
+  const hits = allFlavors().filter(f => {
+    const brandOk = q || brand === allLabel || f.brand === brand;
+    const text = `${f.name} ${f.note || ''} ${f.brand}`.toLowerCase();
+    return brandOk && (!q || text.includes(q));
+  });
+  if (!hits.length) {
+    $('flg').innerHTML = `<p class="empty">${esc(FLAVORS.emptySearch || 'No flavors match that search.')}</p>`;
+    return;
+  }
+  const card = f => `<div class="fc"><span class="dot" style="background:${colorFor(f.name + ' ' + (f.note || ''))}"></span><span>${esc(f.name)}${q ? `<small>${esc([f.brand, f.note].filter(Boolean).join(' · '))}</small>` : (f.note ? `<small>${esc(f.note)}</small>` : '')}</span></div>`;
+  if (q || brand !== allLabel) {
+    $('flg').innerHTML = `<div class="flg">${hits.map(card).join('')}</div>`;
+    return;
+  }
+  $('flg').innerHTML = brands.map(b => {
+    const list = hits.filter(f => f.brand === b.name);
+    return list.length ? `<h3 class="brandh">${esc(b.name.toUpperCase())}</h3><div class="flg">${list.map(card).join('')}</div>` : '';
+  }).join('');
+}
+function renderFull(flavors) {
+  FLAVORS = flavors;
+  $('fullTitle').innerHTML = `${esc(flavors.title || 'Full Lounge')} <em>${esc(flavors.titleAccent || 'menu')}</em>`;
+  $('fullSubtitle').textContent = flavors.subtitle || '';
+  $('fsearch').placeholder = flavors.searchPlaceholder || 'Search flavors';
+  $('bowlsTitle').textContent = (flavors.bowlsTitle || 'Bowl setups').toUpperCase();
+  $('bowls').innerHTML = (flavors.bowls || []).map(b => `<div class="bowl"><b>${esc(b.name)}</b><span class="mut">${esc(b.note || '')}</span></div>`).join('');
+  $('inventoryNote').textContent = flavors.inventoryNote || '';
+  renderFlavorList();
+}
+function openDetail(id) {
+  const mix = (MENU?.mixes || []).find(x => x.id === id);
+  if (!mix) return;
+  $('detailImg').src = imageSrc(mix.image);
+  $('detailImg').alt = mix.name || '';
+  $('detailName').textContent = mix.name || '';
+  $('detailDesc').textContent = mix.description || '';
+  $('detailMeta').innerHTML = chips(mix);
+  $('detail').hidden = false;
+  $('detailClose').focus();
+}
+function closeDetail() { $('detail').hidden = true; }
+function route() {
+  const full = location.hash === '#full-menu';
+  $('houseView').hidden = full;
+  $('fullView').hidden = !full;
+  renderNav(full);
+  if (full) {
+    document.title = 'HUQQA Scottsdale · Full Lounge Menu';
+    window.scrollTo(0, 0);
+  } else if (MENU) {
+    document.title = MENU.pageTitle || document.title;
+  }
+}
+async function loadJSON(path, fallback) {
+  try {
+    const response = await fetch(path, { cache: 'no-store' });
+    if (!response.ok) throw new Error(path + ' missing');
+    return await response.json();
+  } catch (error) {
+    if (fallback) return fallback;
+    throw error;
+  }
+}
+
+$('menu').addEventListener('click', e => {
+  const card = e.target.closest('[data-id]');
+  if (card) openDetail(card.dataset.id);
+});
+$('detailClose').addEventListener('click', closeDetail);
+$('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+$('btabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-brand]');
+  if (!btn) return;
+  brand = btn.dataset.brand;
+  query = '';
+  $('fsearch').value = '';
+  renderFlavorList();
+});
+$('fsearch').addEventListener('input', e => { query = e.target.value; renderFlavorList(); });
+window.addEventListener('hashchange', route);
+
+Promise.all([
+  loadJSON('./menu.json', window.HUQQA_MENU),
+  loadJSON('./flavors.json', window.HUQQA_FLAVORS)
+]).then(([menu, flavors]) => {
+  renderHouse(menu);
+  renderFull(flavors);
+  route();
+}).catch(() => {
+  $('menu').innerHTML = '<p class="empty">The menu could not be loaded. Check that menu.json and flavors.json are next to index.html.</p>';
+});
+</script>
+</body>
+</html>
