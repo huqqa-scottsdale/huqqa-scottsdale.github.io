@@ -182,7 +182,7 @@ window.HUQQA_MENU = {
     {
       "id": "h13",
       "name": "Winter Berry Cola",
-      "description": "Crisp pine and dark cola layered with sweet mixed berries. Can be cozy or refreshing depending on your vibe.",
+      "description": "Crisp pine and dark cola layered with sweet mixed berries. Can be cozy or refreshing depending on your craving.",
       "category": "Fruity",
       "flavorTags": [
         "Fruity",
