@@ -3,7 +3,7 @@ window.HUQQA_MENU = {
     "name": "HUQQA",
     "location": "SCOTTSDALE"
   },
-  "pageTitle": "HUQQA Scottsdale \u00b7 House Mixes",
+  "pageTitle": "HUQQA Scottsdale · House Mixes",
   "pageDescription": "HUQQA Scottsdale house hookah mixes. Browse the signature menu from your table.",
   "header": {
     "title": "House",
@@ -16,7 +16,7 @@ window.HUQQA_MENU = {
       "suffix": " per hookah"
     },
     {
-      "label": "Up to 2 guests per hookah \u00b7 ",
+      "label": "Up to 2 guests per hookah · ",
       "amount": "$20",
       "suffix": " each extra guest"
     }
@@ -190,7 +190,6 @@ window.HUQQA_MENU = {
       "category": "Fruity",
       "flavorTags": [
         "Fruity",
-        "No mint",
         "Sweet"
       ],
       "image": "h13.jpg"
