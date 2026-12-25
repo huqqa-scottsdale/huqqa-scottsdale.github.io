@@ -98,6 +98,18 @@ button.bowl:active{transform:scale(.985);border-color:var(--acc)}
 .fsheet .meta{padding:0;margin-top:14px}
 @media (min-width:700px){#flavorDetail{align-items:center;padding:16px}.fsheet{border-radius:22px;padding-top:22px}.fsheet .grab{display:none}}
 #fullView[hidden],#houseView[hidden]{display:none}
+.shareRow{display:flex;justify-content:center;margin:22px 0 0}
+.shareBtn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--acc);font-weight:700;font-size:14px;letter-spacing:.06em;transition:border-color .15s,background .15s,transform .15s}
+.shareBtn:hover,.shareBtn:focus-visible{border-color:var(--acc);background:var(--pan2)}
+.shareBtn:active{transform:scale(.97);border-color:var(--acc)}
+.shareBtn svg{width:15px;height:15px;flex:none}
+#shareDetail{position:fixed;inset:0;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:16px;z-index:10}
+#shareDetail[hidden]{display:none}
+.shareSheet{background:var(--pan);border:1px solid var(--acc);border-radius:22px;max-width:380px;width:100%;padding:24px 22px 22px;text-align:center;max-height:calc(100vh - 32px);overflow:auto}
+.shareSheet h2{font-size:clamp(28px,6vw,34px)}
+.shareSheet .caption{margin-top:8px;font-size:15px}
+.shareSheet .qr{display:block;width:min(272px,70vw);height:auto;aspect-ratio:1/1;margin:18px auto 0;padding:10px;background:#fff;border-radius:16px;image-rendering:pixelated;image-rendering:crisp-edges}
+.shareSheet .close{margin-top:20px}
 /* Compact 2-column House Mix cards on phones */
 @media (max-width:640px){
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
@@ -137,6 +149,7 @@ button.bowl:active{transform:scale(.985);border-color:var(--acc)}
   <div class="grid" id="menu"><p class="empty">Loading the house mixes…</p></div>
   <div class="cta"><a class="btn" id="belowFullBtn" href="#full-menu">Full Lounge Menu</a></div>
   <p class="mut note" id="footerNote">Menu photos are illustrative.</p>
+  <div class="shareRow"><button class="shareBtn" type="button" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div>
 </main>
 <main class="wrap" id="fullView" hidden>
   <div class="hero">
@@ -153,6 +166,7 @@ button.bowl:active{transform:scale(.985);border-color:var(--acc)}
   <div class="btabs" id="btabs"></div>
   <div id="flg"><p class="empty">Loading the lounge flavors…</p></div>
   <p class="mut note" id="inventoryNote"></p>
+  <div class="shareRow"><button class="shareBtn" type="button" data-share aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div>
 </main>
 
 <div id="flavorDetail" hidden>
@@ -163,6 +177,14 @@ button.bowl:active{transform:scale(.985);border-color:var(--acc)}
     <p class="mut desc" id="flavorDesc"></p>
     <div class="meta" id="flavorMeta"></div>
     <button class="close" type="button" id="flavorClose">Close</button>
+  </article>
+</div>
+<div id="shareDetail" hidden>
+  <article class="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <h2 id="shareTitle">Share Menu</h2>
+    <p class="mut caption">Scan to open the menu</p>
+    <img class="qr" src="./images/qr.png" alt="QR code that opens the HUQQA Scottsdale menu" width="742" height="742">
+    <button class="close" type="button" id="shareClose">Close</button>
   </article>
 </div>
 <div id="detail" hidden>
@@ -401,12 +423,30 @@ $('flg').addEventListener('click', e => {
 });
 $('flavorClose').addEventListener('click', closeFlavor);
 $('flavorDetail').addEventListener('click', e => { if (e.target.id === 'flavorDetail') closeFlavor(); });
+let shareOpener = null;
+function openShare(opener) {
+  shareOpener = opener || null;
+  $('shareDetail').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('shareClose').focus();
+}
+function closeShare() {
+  if ($('shareDetail').hidden) return;
+  $('shareDetail').hidden = true;
+  document.body.style.overflow = '';
+  if (shareOpener && document.contains(shareOpener)) shareOpener.focus({ preventScroll: true });
+  shareOpener = null;
+}
+document.querySelectorAll('[data-share]').forEach(btn => btn.addEventListener('click', () => openShare(btn)));
+$('shareClose').addEventListener('click', closeShare);
+$('shareDetail').addEventListener('click', e => { if (e.target.id === 'shareDetail') closeShare(); });
 $('detailClose').addEventListener('click', closeDetail);
 $('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   closeFlavor();
   closeDetail();
+  closeShare();
 });
 $('btabs').addEventListener('click', e => {
   const btn = e.target.closest('[data-brand]');
