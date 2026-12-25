@@ -1,6 +1,6 @@
 # HUQQA Scottsdale menu
 
-This is a static lounge menu for table QR codes. Guests can browse the 12 house mixes, open a mix for details, and open the Full Lounge Menu to search flavors by brand. There is no ordering and no server.
+This is a static lounge menu for table QR codes. Guests can browse the 12 house mixes, open a mix for details, and open the Full Lounge Menu to search flavors by brand. On the Full Lounge Menu, tapping a flavor opens a short description, and the bowl setups show a photo of each bowl. There is no ordering and no server.
 
 The live site reads **`menu.json`** for the house mixes and **`flavors.json`** for the full flavor catalog.
 
@@ -20,11 +20,23 @@ Keep the JSON punctuation intact: commas between items, quotes around text, and 
 
 Open `flavors.json`.
 
-- **Change a flavor:** edit its `name` or optional `note`.
-- **Add a flavor:** copy a flavor block into that brand’s `flavors` list.
+- **Change a flavor:** edit its `name`, optional `note`, or `description`. The `description` is the short tasting note guests see when they tap that flavor.
+- **Add a flavor:** copy a flavor block into that brand’s `flavors` list, and include a `description`.
 - **Remove a flavor:** delete that flavor’s `{ ... }` block.
 - **Add a brand:** copy a brand block and give it a `name` plus a `flavors` list.
 - **Reorder brands:** move a brand block up or down in the `brands` list.
+
+## Bowl photos
+
+The Bowl setups on the Full Lounge Menu are listed in `flavors.json` under `bowls`. Each bowl has a `name`, a `note`, and an `image` path.
+
+- **Quasar Raas 2** — `./images/bowls/quasar-raas-2.jpg`
+- **Traditional bowl** — `./images/bowls/traditional-bowl.jpg`
+- **Provost** — `./images/bowls/provost.jpg`
+- **Russian Phunnel + HMD** — `./images/bowls/russian-phunnel.jpg`
+- **Cosmo + HMD** — `./images/bowls/cosmo.jpg`
+
+To replace a bowl photo, put the new file in `images/bowls/` and set that bowl’s `image` to `./images/bowls/` plus the filename. Spell the phunnel bowl **Russian Phunnel**.
 
 ## Add or replace a photo
 
@@ -45,7 +57,7 @@ Upload these together:
 - `flavors-fallback.js`
 - `favicon.ico`
 - `favicon.svg`
-- `images/`
+- `images/` (including `images/bowls/`)
 - `fonts/`
 
 The fallback `.js` files are copies used only when the page is opened directly as a file. After you edit `menu.json` or `flavors.json`, refresh those fallbacks if you still want double-click preview to match. A local server or a static host always reads the JSON files.

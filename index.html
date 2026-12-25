@@ -60,12 +60,26 @@ header{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px
 .btabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:var(--pan);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
 .btabs button[aria-pressed=true]{background:var(--acc);color:var(--acc2);border-color:var(--acc)}
 .flg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;margin-top:10px}
-.fc{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:14px;background:var(--pan);border:2px solid var(--line);font-weight:600;text-align:left}
+
+.fc{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 14px;border-radius:14px;background:var(--pan);border:2px solid var(--line);font-weight:600;text-align:left;width:100%;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.fc:hover,.fc:focus-visible{border-color:var(--acc);transform:translateY(-1px)}
+.fc:active{transform:scale(.985);background:var(--pan2);border-color:var(--acc)}
 .fc small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
 .dot{width:14px;height:14px;border-radius:50%;flex:none}
-.bowls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
-.bowl{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px}
-.bowl b{display:block;margin-bottom:4px}
+.bowls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin-top:12px}
+.bowl{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:0 0 14px;overflow:hidden}
+.bowl img{width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;display:block;background:#fff}
+.bowl b{display:block;margin:10px 12px 3px;font-size:15px}
+.bowl span{display:block;padding:0 12px;font-size:13px;line-height:1.35}
+#flavorDetail{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:0}
+#flavorDetail[hidden]{display:none}
+.fsheet{background:var(--pan);border:1px solid var(--acc);border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:10px 22px 24px;box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+.fsheet .grab{width:42px;height:4px;border-radius:999px;background:var(--line);margin:4px auto 14px}
+.fsheet .brandtag{font:600 12px/1 Cinzel,serif;letter-spacing:.18em;color:var(--acc);text-transform:uppercase}
+.fsheet h2{font-size:clamp(28px,6vw,36px);margin:8px 0 10px}
+.fsheet .desc{margin-top:8px;font-size:17px;line-height:1.5}
+.fsheet .meta{padding:0;margin-top:14px}
+@media (min-width:700px){#flavorDetail{align-items:center;padding:16px}.fsheet{border-radius:22px;padding-top:22px}.fsheet .grab{display:none}}
 #fullView[hidden],#houseView[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -104,6 +118,17 @@ header{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px
   <div class="bowls" id="bowls"></div>
   <p class="mut note" id="inventoryNote"></p>
 </main>
+
+<div id="flavorDetail" hidden>
+  <article class="fsheet" role="dialog" aria-modal="true" aria-labelledby="flavorName">
+    <div class="grab" aria-hidden="true"></div>
+    <p class="brandtag" id="flavorBrand"></p>
+    <h2 id="flavorName"></h2>
+    <p class="mut desc" id="flavorDesc"></p>
+    <div class="meta" id="flavorMeta"></div>
+    <button class="close" type="button" id="flavorClose">Close</button>
+  </article>
+</div>
 <div id="detail" hidden>
   <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="detailName">
     <img id="detailImg" alt="">
@@ -190,14 +215,14 @@ function renderFlavorList() {
   const q = query.trim().toLowerCase();
   const hits = allFlavors().filter(f => {
     const brandOk = q || brand === allLabel || f.brand === brand;
-    const text = `${f.name} ${f.note || ''} ${f.brand}`.toLowerCase();
+    const text = `${f.name} ${f.note || ''} ${f.description || ''} ${f.brand}`.toLowerCase();
     return brandOk && (!q || text.includes(q));
   });
   if (!hits.length) {
     $('flg').innerHTML = `<p class="empty">${esc(FLAVORS.emptySearch || 'No flavors match that search.')}</p>`;
     return;
   }
-  const card = f => `<div class="fc"><span class="dot" style="background:${colorFor(f.name + ' ' + (f.note || ''))}"></span><span>${esc(f.name)}${q ? `<small>${esc([f.brand, f.note].filter(Boolean).join(' · '))}</small>` : (f.note ? `<small>${esc(f.note)}</small>` : '')}</span></div>`;
+  const card = f => `<button class="fc" type="button" data-flavor="${esc(f.brand)}|||${esc(f.name)}" aria-haspopup="dialog"><span class="dot" style="background:${colorFor(f.name + ' ' + (f.note || ''))}"></span><span>${esc(f.name)}${q ? `<small>${esc([f.brand, f.note].filter(Boolean).join(' · '))}</small>` : (f.note ? `<small>${esc(f.note)}</small>` : '')}</span></button>`;
   if (q || brand !== allLabel) {
     $('flg').innerHTML = `<div class="flg">${hits.map(card).join('')}</div>`;
     return;
@@ -213,9 +238,32 @@ function renderFull(flavors) {
   $('fullSubtitle').textContent = flavors.subtitle || '';
   $('fsearch').placeholder = flavors.searchPlaceholder || 'Search flavors';
   $('bowlsTitle').textContent = (flavors.bowlsTitle || 'Bowl setups').toUpperCase();
-  $('bowls').innerHTML = (flavors.bowls || []).map(b => `<div class="bowl"><b>${esc(b.name)}</b><span class="mut">${esc(b.note || '')}</span></div>`).join('');
+  $('bowls').innerHTML = (flavors.bowls || []).map(b => {
+    const img = b.image ? `<img src="${esc(b.image)}" alt="${esc(b.name)}" loading="lazy">` : '';
+    return `<div class="bowl">${img}<b>${esc(b.name)}</b><span class="mut">${esc(b.note || '')}</span></div>`;
+  }).join('');
   $('inventoryNote').textContent = flavors.inventoryNote || '';
   renderFlavorList();
+}
+
+let flavorOpener = null;
+function openFlavor(brandName, flavorName) {
+  const flavor = allFlavors().find(f => f.brand === brandName && f.name === flavorName);
+  if (!flavor) return;
+  $('flavorBrand').textContent = flavor.brand || '';
+  $('flavorName').textContent = flavor.name || '';
+  $('flavorDesc').textContent = flavor.description || 'Ask your server about this flavor.';
+  $('flavorMeta').innerHTML = flavor.note ? `<span class="chip">${esc(flavor.note)}</span>` : '';
+  $('flavorDetail').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('flavorClose').focus();
+}
+function closeFlavor() {
+  if ($('flavorDetail').hidden) return;
+  $('flavorDetail').hidden = true;
+  document.body.style.overflow = '';
+  if (flavorOpener && document.contains(flavorOpener)) flavorOpener.focus();
+  flavorOpener = null;
 }
 function openDetail(id) {
   const mix = (MENU?.mixes || []).find(x => x.id === id);
@@ -256,9 +304,22 @@ $('menu').addEventListener('click', e => {
   const card = e.target.closest('[data-id]');
   if (card) openDetail(card.dataset.id);
 });
+$('flg').addEventListener('click', e => {
+  const card = e.target.closest('[data-flavor]');
+  if (!card) return;
+  const [brandName, flavorName] = card.dataset.flavor.split('|||');
+  flavorOpener = card;
+  openFlavor(brandName, flavorName);
+});
+$('flavorClose').addEventListener('click', closeFlavor);
+$('flavorDetail').addEventListener('click', e => { if (e.target.id === 'flavorDetail') closeFlavor(); });
 $('detailClose').addEventListener('click', closeDetail);
 $('detail').addEventListener('click', e => { if (e.target.id === 'detail') closeDetail(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  closeFlavor();
+  closeDetail();
+});
 $('btabs').addEventListener('click', e => {
   const btn = e.target.closest('[data-brand]');
   if (!btn) return;
