@@ -182,6 +182,18 @@ window.HUQQA_MENU = {
         "Sweet"
       ],
       "image": "h12.jpg"
+    },
+    {
+      "id": "h13",
+      "name": "Winter Berry Cola",
+      "description": "Crisp pine and dark cola layered with sweet mixed berries.",
+      "category": "Fruity",
+      "flavorTags": [
+        "Fruity",
+        "No mint",
+        "Sweet"
+      ],
+      "image": "h13.jpg"
     }
   ]
 };

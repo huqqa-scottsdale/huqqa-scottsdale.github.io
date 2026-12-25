@@ -1,6 +1,6 @@
 # HUQQA Scottsdale menu
 
-This is a static lounge menu for table QR codes. Guests can browse the 12 house mixes, open a mix for details, and open the Full Lounge Menu to search flavors by brand. On the Full Lounge Menu, tapping a flavor opens a short description, and the bowl setups show a photo of each bowl with a strength badge, ordered from strongest to mildest. There is no ordering and no server.
+This is a static lounge menu for table QR codes. Guests can browse the 13 house mixes, open a mix for details, and open the Full Lounge Menu to search flavors by brand. On the Full Lounge Menu, tapping a flavor opens a short description, and the bowl setups show a photo of each bowl with a strength badge, ordered from strongest to mildest. There is no ordering and no server.
 
 The live site reads **`menu.json`** for the house mixes and **`flavors.json`** for the full flavor catalog.
 
