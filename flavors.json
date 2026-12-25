@@ -8,29 +8,34 @@
   "bowlsTitle": "Bowl setups",
   "bowls": [
     {
-      "name": "Quasar Raas 2",
-      "note": "Most popular. All-in-one premium system",
-      "image": "./images/bowls/quasar-raas-2.jpg"
-    },
-    {
-      "name": "Traditional bowl",
-      "note": "Classic foil session",
-      "image": "./images/bowls/traditional-bowl.jpg"
-    },
-    {
-      "name": "Provost",
-      "note": "Foil and Provost, flavor focused",
-      "image": "./images/bowls/provost.jpg"
+      "name": "Cosmo + HMD",
+      "strength": "Highest Strength",
+      "note": "Cosmo bowl with heat management device",
+      "image": "./images/bowls/cosmo.jpg"
     },
     {
       "name": "Russian Phunnel + HMD",
+      "strength": "Medium–High Strength",
       "note": "Russian Phunnel bowl with heat management device",
       "image": "./images/bowls/russian-phunnel.jpg"
     },
     {
-      "name": "Cosmo + HMD",
-      "note": "Cosmo bowl with heat management device",
-      "image": "./images/bowls/cosmo.jpg"
+      "name": "Quasar Raas 2",
+      "strength": "Mild–Medium Strength",
+      "note": "Most popular. All-in-one premium system",
+      "image": "./images/bowls/quasar-raas-2.jpg"
+    },
+    {
+      "name": "Provost",
+      "strength": "Mild Strength",
+      "note": "Foil and Provost, flavor focused",
+      "image": "./images/bowls/provost.jpg"
+    },
+    {
+      "name": "Traditional bowl",
+      "strength": "Mild Strength",
+      "note": "Classic foil session",
+      "image": "./images/bowls/traditional-bowl.jpg"
     }
   ],
   "inventoryNote": "Flavor list updated December 19.",

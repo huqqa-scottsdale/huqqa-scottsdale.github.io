@@ -1,6 +1,6 @@
 # HUQQA Scottsdale menu
 
-This is a static lounge menu for table QR codes. Guests can browse the 12 house mixes, open a mix for details, and open the Full Lounge Menu to search flavors by brand. On the Full Lounge Menu, tapping a flavor opens a short description, and the bowl setups show a photo of each bowl. There is no ordering and no server.
+This is a static lounge menu for table QR codes. Guests can browse the 12 house mixes, open a mix for details, and open the Full Lounge Menu to search flavors by brand. On the Full Lounge Menu, tapping a flavor opens a short description, and the bowl setups show a photo of each bowl with a strength badge, ordered from strongest to mildest. There is no ordering and no server.
 
 The live site reads **`menu.json`** for the house mixes and **`flavors.json`** for the full flavor catalog.
 
@@ -28,13 +28,13 @@ Open `flavors.json`.
 
 ## Bowl photos
 
-The Bowl setups on the Full Lounge Menu are listed in `flavors.json` under `bowls`. Each bowl has a `name`, a `note`, and an `image` path.
+The Bowl setups on the Full Lounge Menu are listed in `flavors.json` under `bowls`. Each bowl has a `name`, a `strength` label, a `note`, and an `image` path. The `strength` shows as a gold badge on the bowl card. Bowls are listed from strongest to mildest; reorder the blocks to change that order.
 
-- **Quasar Raas 2** — `./images/bowls/quasar-raas-2.jpg`
-- **Traditional bowl** — `./images/bowls/traditional-bowl.jpg`
-- **Provost** — `./images/bowls/provost.jpg`
-- **Russian Phunnel + HMD** — `./images/bowls/russian-phunnel.jpg`
-- **Cosmo + HMD** — `./images/bowls/cosmo.jpg`
+- **Cosmo + HMD** — `Highest Strength` — `./images/bowls/cosmo.jpg`
+- **Russian Phunnel + HMD** — `Medium–High Strength` — `./images/bowls/russian-phunnel.jpg`
+- **Quasar Raas 2** — `Mild–Medium Strength` — `./images/bowls/quasar-raas-2.jpg`
+- **Provost** — `Mild Strength` — `./images/bowls/provost.jpg`
+- **Traditional bowl** — `Mild Strength` — `./images/bowls/traditional-bowl.jpg`
 
 To replace a bowl photo, put the new file in `images/bowls/` and set that bowl’s `image` to `./images/bowls/` plus the filename. Spell the phunnel bowl **Russian Phunnel**.
 
