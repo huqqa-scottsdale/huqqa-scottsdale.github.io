@@ -111,7 +111,7 @@ window.HUQQA_MENU = {
         "Light mint",
         "Tangy"
       ],
-      "image": "h7.jpg"
+      "image": "h7-v2.jpg"
     },
     {
       "id": "h8",
