@@ -81,7 +81,12 @@ header{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px
 .bowl b{display:block;margin:10px 12px 3px;font-size:15px}
 .bowl .strength+span{margin-top:6px}
 .bowl span{display:block;padding:0 12px;font-size:13px;line-height:1.35}
-.bowl .strength{display:inline-block;margin:8px 12px 0;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1a1306;border:1px solid #f3d98f;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.bowl .strength,.sheet .strength{display:inline-block;margin:8px 12px 0;padding:4px 10px;border-radius:999px;background:var(--gold);color:#1a1306;border:1px solid #f3d98f;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;box-shadow:0 1px 0 rgba(0,0,0,.35)}
+button.bowl{display:block;width:100%;text-align:left;cursor:pointer;transition:transform .15s,border-color .15s}
+button.bowl:hover,button.bowl:focus-visible{transform:translateY(-2px);border-color:var(--acc)}
+button.bowl:active{transform:scale(.985);border-color:var(--acc)}
+.sheet.bowlSheet img{aspect-ratio:1/1;object-fit:contain;background:#fff;max-height:min(62vh,520px)}
+.sheet .meta .strength{margin:0}
 #flavorDetail{position:fixed;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:0}
 #flavorDetail[hidden]{display:none}
 .fsheet{background:var(--pan);border:1px solid var(--acc);border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:10px 22px 24px;box-shadow:0 -12px 40px rgba(0,0,0,.35)}
@@ -263,10 +268,10 @@ function renderFull(flavors) {
   $('fsearch').placeholder = flavors.searchPlaceholder || 'Search flavors';
   const bowlsTitle = (flavors.bowlsTitle || 'Bowl setups').toUpperCase();
   document.querySelectorAll('.bowlsTitle').forEach(el => { el.textContent = bowlsTitle; });
-  const bowlsHTML = (flavors.bowls || []).map(b => {
+  const bowlsHTML = (flavors.bowls || []).map((b, i) => {
     const img = b.image ? `<img src="${esc(b.image)}" alt="${esc(b.name)}" loading="lazy">` : '';
     const strength = b.strength ? `<span class="strength">${esc(b.strength)}</span>` : '';
-    return `<div class="bowl">${img}<b>${esc(b.name)}</b>${strength}<span class="mut">${esc(b.note || '')}</span></div>`;
+    return `<button class="bowl" type="button" data-bowl="${i}" aria-haspopup="dialog">${img}<b>${esc(b.name)}</b>${strength}<span class="mut">${esc(b.note || '')}</span></button>`;
   }).join('');
   document.querySelectorAll('.bowls').forEach(el => { el.innerHTML = bowlsHTML; });
   $('inventoryNote').textContent = flavors.inventoryNote || '';
@@ -300,10 +305,32 @@ function openDetail(id) {
   $('detailName').textContent = mix.name || '';
   $('detailDesc').textContent = mix.description || '';
   $('detailMeta').innerHTML = chips(mix);
+  document.querySelector('#detail .sheet').classList.remove('bowlSheet');
+  detailOpener = document.querySelector(`#menu .mix[data-id="${CSS.escape(id)}"]`);
   $('detail').hidden = false;
   $('detailClose').focus();
 }
-function closeDetail() { $('detail').hidden = true; }
+function closeDetail() {
+  if ($('detail').hidden) return;
+  $('detail').hidden = true;
+  document.querySelector('#detail .sheet').classList.remove('bowlSheet');
+  if (detailOpener && document.contains(detailOpener)) detailOpener.focus({ preventScroll: true });
+  detailOpener = null;
+}
+let detailOpener = null;
+function openBowl(index, opener) {
+  const bowl = (FLAVORS?.bowls || [])[index];
+  if (!bowl) return;
+  detailOpener = opener || null;
+  $('detailImg').src = bowl.image || '';
+  $('detailImg').alt = bowl.name || '';
+  $('detailName').textContent = bowl.name || '';
+  $('detailDesc').textContent = bowl.note || '';
+  $('detailMeta').innerHTML = bowl.strength ? `<span class="strength">${esc(bowl.strength)}</span>` : '';
+  document.querySelector('#detail .sheet').classList.add('bowlSheet');
+  $('detail').hidden = false;
+  $('detailClose').focus();
+}
 function route() {
   const full = location.hash === '#full-menu';
   $('houseView').hidden = full;
@@ -327,6 +354,33 @@ async function loadJSON(path, fallback) {
   }
 }
 
+// Bowl cards live in a horizontal swipe strip on phones: only open on a clean tap (no drag/swipe).
+const bowlTaps = new WeakMap();
+function bowlCardFrom(e) { return e.target.closest('[data-bowl]'); }
+document.querySelectorAll('.bowls').forEach(strip => {
+  strip.addEventListener('pointerdown', e => {
+    const card = bowlCardFrom(e);
+    if (card) bowlTaps.set(card, { x: e.clientX, y: e.clientY, moved: false, scroll: strip.scrollLeft });
+  });
+  strip.addEventListener('pointermove', e => {
+    const card = bowlCardFrom(e);
+    const t = card && bowlTaps.get(card);
+    if (t && (Math.abs(e.clientX - t.x) > 10 || Math.abs(e.clientY - t.y) > 10)) t.moved = true;
+  });
+  strip.addEventListener('pointercancel', e => {
+    const card = bowlCardFrom(e);
+    const t = card && bowlTaps.get(card);
+    if (t) t.moved = true; // a cancelled pointer means a scroll/swipe, not a tap
+  });
+  strip.addEventListener('click', e => {
+    const card = bowlCardFrom(e);
+    if (!card) return;
+    const t = bowlTaps.get(card);
+    bowlTaps.delete(card);
+    if (t && (t.moved || Math.abs(strip.scrollLeft - t.scroll) > 4)) return;
+    openBowl(Number(card.dataset.bowl), card);
+  });
+});
 $('menu').addEventListener('click', e => {
   const card = e.target.closest('[data-id]');
   if (card) openDetail(card.dataset.id);
