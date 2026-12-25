@@ -28,7 +28,7 @@ window.HUQQA_FLAVORS = {
     {
       "name": "Provost",
       "strength": "Mild Strength",
-      "note": "Foil and Provost, flavor focused",
+      "note": "Foil and Provost",
       "image": "./images/bowls/provost.jpg"
     },
     {
