@@ -36,7 +36,6 @@ window.HUQQA_MENU = {
       "category": "Fruity",
       "flavorTags": [
         "Fruity",
-        "Ice cold",
         "Balanced"
       ],
       "image": "h1.jpg"
@@ -48,7 +47,6 @@ window.HUQQA_MENU = {
       "category": "Fruity",
       "flavorTags": [
         "Fruity",
-        "Ice cold",
         "Tangy"
       ],
       "image": "h2.jpg"
