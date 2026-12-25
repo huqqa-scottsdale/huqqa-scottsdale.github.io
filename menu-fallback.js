@@ -193,6 +193,18 @@ window.HUQQA_MENU = {
         "Sweet"
       ],
       "image": "h13.jpg"
+    },
+    {
+      "id": "h14",
+      "name": "Peach Arnold Palmer",
+      "description": "Juicy sweet peach and smooth red tea brightened with zesty lemon.",
+      "category": "Fruity",
+      "flavorTags": [
+        "Fruity",
+        "Sweet",
+        "No mint"
+      ],
+      "image": "h14.jpg"
     }
   ]
 };
