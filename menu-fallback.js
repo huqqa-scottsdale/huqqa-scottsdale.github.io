@@ -60,7 +60,6 @@ window.HUQQA_MENU = {
       "category": "Classic",
       "flavorTags": [
         "Classic",
-        "No mint",
         "Sweet"
       ],
       "image": "h3.jpg"
@@ -96,7 +95,6 @@ window.HUQQA_MENU = {
       "category": "Tropical",
       "flavorTags": [
         "Tropical",
-        "No mint",
         "Sweet"
       ],
       "image": "h6.jpg"
@@ -142,7 +140,6 @@ window.HUQQA_MENU = {
       "category": "Dessert",
       "flavorTags": [
         "Dessert",
-        "No mint",
         "Sweet"
       ],
       "image": "h9.jpg"
@@ -154,7 +151,6 @@ window.HUQQA_MENU = {
       "category": "Dessert",
       "flavorTags": [
         "Dessert",
-        "No mint",
         "Sweet"
       ],
       "image": "h10.jpg"
@@ -201,8 +197,7 @@ window.HUQQA_MENU = {
       "category": "Fruity",
       "flavorTags": [
         "Fruity",
-        "Sweet",
-        "No mint"
+        "Sweet"
       ],
       "image": "h14.jpg"
     }
