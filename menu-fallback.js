@@ -16,9 +16,9 @@ window.HUQQA_MENU = {
       "suffix": " per hookah"
     },
     {
-      "label": "2 guests/hookah · ",
+      "label": "2 guests/hookah (smoking or not) · ",
       "amount": "$20",
-      "suffix": "/extra at table (smoking or not)"
+      "suffix": "/extra"
     }
   ],
   "footerNote": "Menu photos are illustrative.",
