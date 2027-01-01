@@ -38,7 +38,7 @@ window.HUQQA_FLAVORS = {
       "image": "./images/bowls/traditional-bowl.jpg"
     }
   ],
-  "inventoryNote": "Flavor list updated December 19.",
+  "inventoryNote": "Flavor list updated December 31.",
   "brands": [
     {
       "name": "Adalya",
@@ -163,6 +163,31 @@ window.HUQQA_FLAVORS = {
           "description": "Sour pineapple with a sharp, juicy bite. Bright tropical fruit with a puckering citrus edge."
         },
         {
+          "name": "Asian Lychee",
+          "note": "Lychee",
+          "description": "Exotic lychee, sweet and fragrant. Juicy tropical fruit with a bright, floral aftertaste."
+        },
+        {
+          "name": "Bubblecore",
+          "note": "Grape bubblegum",
+          "description": "Grape bubblegum, sweet and candy-like. Juicy purple grape with a playful bubblegum sweetness."
+        },
+        {
+          "name": "Bubblepop",
+          "note": "Watermelon bubblegum",
+          "description": "Watermelon bubblegum, sweet and candy-like. Juicy watermelon candy sweetness rather than fresh melon."
+        },
+        {
+          "name": "Cane Mint",
+          "note": "Sugar cane mint",
+          "description": "Sweet, candy-like mint, like a peppermint candy cane. Fresh mint with a sugary sweetness, great solo or with fruit."
+        },
+        {
+          "name": "Cheesecake",
+          "note": "Creamy cheesecake, shortbread",
+          "description": "Delicate, creamy cheesecake balanced by the sweetness of shortbread cookies. Smooth, rich, and dessert-like."
+        },
+        {
           "name": "Cherry Shock",
           "note": "Sour Cherry",
           "description": "Sour cherry with a bold sweet-tart punch. Juicy, tangy, and lively."
@@ -224,6 +249,11 @@ window.HUQQA_FLAVORS = {
           "description": "Sour raspberry with a bright berry bite. Tangy, juicy, and lively."
         },
         {
+          "name": "Real P.F.",
+          "note": "Real passion fruit",
+          "description": "Real, ripe passion fruit with its complex, layered taste and a light sourness on the finish. Exotic, juicy, and refreshing."
+        },
+        {
           "name": "Red Kiwi",
           "description": "Sweet-tart red kiwi, juicy and slightly tangy. Fresh fruit with a soft berry-like edge."
         },
@@ -234,6 +264,11 @@ window.HUQQA_FLAVORS = {
         {
           "name": "Skittles",
           "description": "Sweet-and-sour fruit candy, like a handful of Skittles. Bright, sugary, and playful."
+        },
+        {
+          "name": "Something Tropical",
+          "note": "Mango, pineapple, tropical fruits",
+          "description": "A bright mix of tropical fruits led by mango and pineapple, with dragon fruit, passion fruit, and lime. Sweet and sour with light floral notes."
         }
       ]
     },
@@ -241,12 +276,47 @@ window.HUQQA_FLAVORS = {
       "name": "Bonche",
       "flavors": [
         {
+          "name": "Blueberry Cone",
+          "note": "Blueberry, ice cream, waffle cone",
+          "description": "Blueberry ice cream in a crisp waffle cone. Juicy berry and creamy sweetness with a baked cone note, set on rich cigar leaf."
+        },
+        {
           "name": "Brownie",
           "description": "Rich chocolate brownie, fudgy and sweet. A warm dessert bowl with a cocoa finish."
         },
         {
+          "name": "Caramel",
+          "note": "Golden caramel",
+          "description": "Rich, velvety golden caramel, smooth and buttery. A sweet dessert classic that pairs beautifully with the deep cigar leaf."
+        },
+        {
+          "name": "Caramelized Peanuts",
+          "note": "Roasted peanut, caramel",
+          "description": "Roasted peanuts coated in golden caramel. Sweet, nutty, and toasty, with the depth of cigar leaf underneath."
+        },
+        {
+          "name": "Cheesecake",
+          "note": "Cream cheese, biscuit crust",
+          "description": "A slice of creamy cheesecake: smooth cream cheese over a buttery biscuit crust. Delicately sweet and rich."
+        },
+        {
+          "name": "Chocolate Cake",
+          "note": "Chocolate sponge cake, cocoa, dough",
+          "description": "Freshly baked chocolate sponge cake with deep cocoa richness and a warm, doughy sweetness. A cozy dessert smoke."
+        },
+        {
           "name": "Coffee",
           "description": "Roasted coffee, deep and aromatic. Smooth bitterness with a warm, grown-up finish."
+        },
+        {
+          "name": "Desvall",
+          "note": "Date pie, limited edition",
+          "description": "A limited-edition date pie from Bonche's collaboration with Desvall. Caramelized dates and warm baked pastry, rich and mature rather than sugary."
+        },
+        {
+          "name": "Honeyed Dried Apricots",
+          "note": "Dried apricot, honey, walnut",
+          "description": "Dried apricots glazed with honey and walnut. Sweet, fruity, and gently nutty, with a warm, rich finish."
         },
         {
           "name": "Red Wine",
@@ -255,6 +325,11 @@ window.HUQQA_FLAVORS = {
         {
           "name": "Vanilla",
           "description": "Smooth vanilla with a soft creamy sweetness. Warm, mellow, and dessert-like."
+        },
+        {
+          "name": "Waffles",
+          "note": "Crispy waffles",
+          "description": "Crispy golden waffles with a warm, sweet baked aroma. Simple, comforting, and dessert-like."
         }
       ]
     },
@@ -973,6 +1048,31 @@ window.HUQQA_FLAVORS = {
       ]
     },
     {
+      "name": "MustHave Undercoal",
+      "flavors": [
+        {
+          "name": "Blue Blast",
+          "note": "Blueberry, lemon",
+          "description": "Blueberry with a splash of lemon, somewhere between a blueberry cooler and lemonade. Full berry sweetness with a bright citrus edge."
+        },
+        {
+          "name": "Green Tonic",
+          "note": "Pear, lemon, tarragon soda",
+          "description": "A pear, lemon, and tarragon soda. Sweet orchard fruit and citrus with a lightly herbal, fizzy drink feel."
+        },
+        {
+          "name": "Greendizer",
+          "note": "Lime, apple, kiwi",
+          "description": "Green fruit all the way: crisp apple, juicy kiwi, and a fresh lime top. Tangy, fresh, and especially intense."
+        },
+        {
+          "name": "Red Rush",
+          "note": "Strawberry, lemon, watermelon",
+          "description": "A juicy summer cocktail of ripe strawberry and watermelon with a bright lemon twist. Sweet, fruity, and refreshing."
+        }
+      ]
+    },
+    {
       "name": "Nura",
       "flavors": [
         {
@@ -1511,6 +1611,96 @@ window.HUQQA_FLAVORS = {
         {
           "name": "Wild Strawberry",
           "description": "Wild strawberry, sweet with a light tart edge. Fragrant and juicy."
+        }
+      ]
+    },
+    {
+      "name": "Starway",
+      "flavors": [
+        {
+          "name": "Black Hole",
+          "note": "Belgian waffles",
+          "description": "Belgian waffles, warm and sweet with a crisp baked aroma. A cozy dessert smoke."
+        },
+        {
+          "name": "Blue Monster",
+          "note": "Blueberry energy drink",
+          "description": "Blueberry energy drink, sweet and punchy. Juicy blueberry with a bright, fizzy drink feel."
+        },
+        {
+          "name": "Dark Space",
+          "note": "Bounty, coconut chocolate bar",
+          "description": "A Bounty-style coconut chocolate bar. Sweet coconut with a smooth chocolate coating."
+        },
+        {
+          "name": "Granny",
+          "note": "Apple pear",
+          "description": "Apple and pear together, sweet and crisp. Soft orchard fruit with a fresh, juicy finish."
+        },
+        {
+          "name": "Hype Aries",
+          "note": "Pear lemonade",
+          "description": "Pear lemonade, sweet pear with a zesty lemon lift. Bright, juicy, and refreshing."
+        },
+        {
+          "name": "Indigo",
+          "note": "Raspberry-rose lemonade",
+          "description": "Raspberry-rose lemonade: tart raspberry and delicate rose over bright lemonade. Floral, fruity, and refreshing."
+        },
+        {
+          "name": "Island Breeze",
+          "note": "Tropical smoothie",
+          "description": "A tropical smoothie, blended sweet island fruits. Juicy, smooth, and sunny."
+        },
+        {
+          "name": "Lowanderfull",
+          "note": "Cherry lavender",
+          "description": "Cherry and lavender, sweet-tart cherry with a soft floral note. Juicy fruit with a fragrant finish."
+        },
+        {
+          "name": "Mars Shot",
+          "note": "Sicilian orange",
+          "description": "Sicilian orange, sweet and juicy with a rich citrus aroma. Bright, sunny, and smooth."
+        },
+        {
+          "name": "Moonlight",
+          "note": "Green tea",
+          "description": "Green tea, smooth and lightly grassy with a gentle sweetness. Calm, clean, and mellow."
+        },
+        {
+          "name": "Skyline",
+          "note": "Lime fizz",
+          "description": "Lime fizz, zesty lime with a sparkling soda feel. Bright, tangy, and refreshing."
+        },
+        {
+          "name": "Solaris",
+          "note": "Citrus mix",
+          "description": "A citrus mix, bright and juicy with sweet and tart notes. Lively and refreshing."
+        },
+        {
+          "name": "Space Vibe",
+          "note": "Mango passion fruit",
+          "description": "Mango and passion fruit, sweet tropical mango with tangy passion fruit. Juicy, bright, and exotic."
+        },
+        {
+          "name": "Sun Star",
+          "note": "Sour lemon",
+          "description": "Sour lemon, sharp and zesty. Bright citrus with a puckering tart edge."
+        },
+        {
+          "name": "Water Nolem",
+          "note": "Watermelon Halls",
+          "description": "Watermelon candy like watermelon Halls, sweet and juicy with a cool candy finish. Bright melon sweetness."
+        },
+        {
+          "name": "Wild Forest",
+          "note": "Sour forest berries",
+          "description": "Sour forest berries, tart and juicy wild berries. Bright acidity with a sweet berry core."
+        },
+        {
+          "name": "Zespri Core",
+          "note": "Kiwi smoothie",
+          "description": "A kiwi smoothie, tangy kiwi blended smooth. Sweet-tart green fruit, fresh and juicy."
         }
       ]
     },
